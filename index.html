@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Mall Wayfinding Kiosk</title>
+    <link rel="stylesheet" href="styles.css?v=xw9k2f">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <i class="fas fa-shopping-bag"></i>
+                <span>Grand Plaza Mall</span>
+            </div>
+            <div class="header-right">
+                <div id="clock">12:00 PM</div>
+                <div class="weather"><i class="fas fa-sun"></i> 72°F</div>
+            </div>
+        </header>
+
+        <main>
+            <!-- Map Area -->
+            <section id="map-section">
+                <div class="map-container" id="map-container">
+                    <!-- SVG map will be injected here by JS -->
+                </div>
+                <div class="map-controls">
+                    <button id="zoom-in" class="btn-icon"><i class="fas fa-plus"></i></button>
+                    <button id="zoom-out" class="btn-icon"><i class="fas fa-minus"></i></button>
+                    <button id="reset-view" class="btn-icon"><i class="fas fa-compress-arrows-alt"></i></button>
+                </div>
+                <div id="path-info" class="hidden">
+                    <h3>Route to <span id="dest-name">Store</span></h3>
+                    <p><i class="fas fa-walking"></i> <span id="dest-time">3</span> min walk (<span id="dest-dist">150</span> ft)</p>
+                    <button id="clear-route" class="btn btn-secondary">Clear Route</button>
+                </div>
+            </section>
+
+            <!-- Directory Area -->
+            <section id="directory-section">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-input" placeholder="Search stores, dining, services...">
+                    <button id="clear-search" class="hidden"><i class="fas fa-times"></i></button>
+                </div>
+
+                <div class="categories" id="category-filters">
+                    <button class="cat-btn active" data-cat="all">All</button>
+                    <button class="cat-btn" data-cat="clothing"><i class="fas fa-tshirt"></i> Clothing</button>
+                    <button class="cat-btn" data-cat="dining"><i class="fas fa-utensils"></i> Dining</button>
+                    <button class="cat-btn" data-cat="electronics"><i class="fas fa-laptop"></i> Tech</button>
+                    <button class="cat-btn" data-cat="services"><i class="fas fa-concierge-bell"></i> Services</button>
+                    <button class="cat-btn" data-cat="restroom"><i class="fas fa-restroom"></i> Restrooms</button>
+                </div>
+
+                <div class="directory-list" id="directory-list">
+                    <!-- List items injected by JS -->
+                </div>
+
+                <!-- Screen saver overlay for inactivity -->
+                <div id="screensaver" class="">
+                    <div class="screensaver-content">
+                        <h2>Welcome to Grand Plaza Mall</h2>
+                        <p>Touch anywhere to start</p>
+                        <i class="fas fa-hand-pointer pulse"></i>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js?v=xw9k2f"></script>
+</body>
+</html>
